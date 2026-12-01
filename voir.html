@@ -56,8 +56,8 @@ iframe{flex:1 1 auto;width:100%;border:0;display:block}
   document.getElementById('plein').href=maquette.fichier;
   if(famille.maquettes.length>1){
     var nav=document.getElementById('versions');
-    famille.maquettes.slice().sort(function(a,b){return a.titre.localeCompare(b.titre,'fr',{numeric:true});}).forEach(function(m){
-      var a=document.createElement('a');a.href='voir.html?m='+encodeURIComponent(m.id);a.textContent=m.titre.split(' — ')[0];a.title=m.titre;
+    famille.maquettes.slice().forEach(function(m){
+      var a=document.createElement('a');a.href='voir.html?m='+encodeURIComponent(m.id);a.textContent=m.court||m.titre.split(' — ')[0];a.title=m.titre;
       if(m.id===maquette.id)a.setAttribute('aria-current','page');
       nav.appendChild(a);
     });

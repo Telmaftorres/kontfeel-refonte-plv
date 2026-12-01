@@ -9,6 +9,8 @@
   - apercu   : capture du haut de la page (1440 × 900 réduite à 960 px de large)
   - maj      : date de dernière modification, au format AAAA-MM-JJ
   - statut   : statut affiché sur la carte (ex. « En attente de validation »)
+  - court    : libellé court dans la barre de consultation (facultatif)
+  Famille : « unite » (facultatif) remplace « version » dans le compteur, ex. « 3 pages ».
 */
 window.KONTFEEL_FAMILLES = [
   {
@@ -37,32 +39,38 @@ window.KONTFEEL_FAMILLES = [
     ]
   },
   {
-    id: 'seeding-box',
-    titre: 'Seeding box & coffrets influenceurs',
-    intro: 'Proposition de page pour les seeding boxes, box influenceurs et coffrets presse.',
+    id: 'nouveaux-produits',
+    titre: 'Nouveaux produits',
+    intro: 'Propositions de pages pour les nouveaux produits Kontfeel.',
+    unite: 'page',
     maquettes: [
       {
         id: 'seeding-box',
         titre: 'P5 — Seeding box et coffrets influenceurs',
+        court: 'Seeding box',
         description: 'Page de présentation avec la réalisation Céréal Bio — Love Tofu, des concepts par univers et une FAQ.',
         fichier: 'seeding-box.html',
         apercu: 'assets/apercus/seeding-box.jpg',
         maj: '2026-11-27',
         statut: 'En attente de validation'
-      }
-    ]
-  },
-  {
-    id: 'touches-a-sentir',
-    titre: 'Touches à sentir & mouillettes de parfum',
-    intro: 'Proposition de page pour les touches à sentir, mouillettes personnalisées et présentoirs assortis.',
-    maquettes: [
+      },
       {
         id: 'touches-a-sentir',
         titre: 'Touches à sentir et mouillettes de parfum',
+        court: 'Touches à sentir',
         description: 'Formes personnalisées, distributeur de touches et présentoirs de parfum avec distributeur intégré (trois formats), et une FAQ.',
         fichier: 'touches-a-sentir.html',
         apercu: 'assets/apercus/touches-a-sentir.jpg',
+        maj: '2026-12-01',
+        statut: 'En attente de validation'
+      },
+      {
+        id: 'chevalet-service-a-table',
+        titre: 'Chevalet de service à table (SAT)',
+        court: 'Chevalet SAT',
+        description: 'Chevalet personnalisé pour la restauration rapide : le service à table en trois étapes, la réalisation KFC et une FAQ.',
+        fichier: 'chevalet-service-a-table.html',
+        apercu: 'assets/apercus/chevalet-service-a-table.jpg',
         maj: '2026-12-01',
         statut: 'En attente de validation'
       }
