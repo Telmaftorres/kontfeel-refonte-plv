@@ -17,21 +17,12 @@ window.KONTFEEL_FAMILLES = [
     intro: 'Propositions de refonte de la page catégorie « Présentoir comptoir ».',
     maquettes: [
       {
-        id: 'p2',
-        titre: 'P2 — Filtres visibles à gauche',
-        description: 'Filtres visibles à gauche et catégories en vignettes.',
-        fichier: 'p2.html',
-        apercu: 'assets/apercus/p2.jpg',
-        maj: '2026-11-26',
-        statut: 'En attente de validation'
-      },
-      {
         id: 'p3',
         titre: 'P3 — Version commerciale simplifiée',
         description: 'Une version plus courte, centrée sur les produits, les réalisations, les matériaux et la prise de contact.',
         fichier: 'p3.html',
         apercu: 'assets/apercus/p3.jpg',
-        maj: '2026-11-26',
+        maj: '2026-12-01',
         statut: 'En attente de validation'
       },
       {
@@ -40,7 +31,7 @@ window.KONTFEEL_FAMILLES = [
         description: 'Une page très courte au départ : on déplie les familles, les matériaux ou les secteurs, et la galerie se filtre selon la sélection.',
         fichier: 'p4.html',
         apercu: 'assets/apercus/p4.jpg',
-        maj: '2026-11-26',
+        maj: '2026-12-01',
         statut: 'En attente de validation'
       }
     ]

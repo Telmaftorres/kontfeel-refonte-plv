@@ -32,12 +32,11 @@ __BASECSS__
 .fam .pick:hover .nm,.fam.on .nm{color:var(--pink);background:var(--pale)}
 .fam .nw{font-style:normal;white-space:nowrap}
 /* Réalisations */
-.p3filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px 14px;align-items:end;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
-.p3filters label{font-size:12px;font-weight:650}
-.p3filters select{display:block;width:100%;height:40px;margin-top:4px;border:1px solid #dadbe4;background:#fff;border-radius:8px;padding:0 10px;color:var(--ink)}
-.fres{display:flex;align-items:center;gap:6px;height:40px;white-space:nowrap;font-size:13px;color:var(--muted)}
-.fres strong{color:var(--ink)}
-.fres .reset{padding:6px 8px}
+/* Filtre par type de PLV (barre à pastilles, reprise de la première version) */
+#realisations .filters.sector-only{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:9px 12px;margin:0 0 14px;max-height:none;overflow:visible;border:1px solid var(--line);border-radius:10px;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 4px 12px #19192d12}
+#realisations .sector-only .reset{padding:5px 12px;font-size:12px;white-space:nowrap;border:1px solid var(--pink);border-radius:7px;background:#fff;color:var(--pink);font-weight:650;margin-left:auto}
+#realisations .sector-only .reset.all-active{background:var(--pale)}
+#realisations .sector-pill:hover{border-color:var(--pink)}
 .p3gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .p3gal .product{min-width:0}
 .p3gal .product img{aspect-ratio:4/3;height:auto;background:var(--bg)}
@@ -78,10 +77,11 @@ __BASECSS__
 .ctarating .stars{color:#ffd65a;letter-spacing:1px;margin-right:4px}
 @media(max-width:1100px){.p3gal{gap:12px}.customs li{flex-direction:column;text-align:center;gap:6px}}
 @media(max-width:800px){.p3hero{grid-template-columns:1fr;gap:20px}}
-@media(max-width:900px){.fams{grid-template-columns:repeat(3,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.customs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.p3filters{grid-template-columns:repeat(3,minmax(0,1fr))}.fres{grid-column:1/-1;height:auto}}
+@media(max-width:900px){.fams{grid-template-columns:repeat(3,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.customs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
+@media(max-width:650px){#realisations .filters.sector-only{padding:8px;gap:5px;max-height:35vh;overflow:auto}#realisations .sector-options{flex-basis:100%;order:3}#realisations .sector-pill{font-size:11px;padding:4px 7px}#realisations .sector-title{flex:1}}
 @media(max-width:650px){.section{padding:26px 0}.p3hero{padding:20px}.p3hero .thumbs{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.reassure{gap:4px 14px;font-size:12.5px}
 .fams{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fam .ph{height:92px;padding:8px}.fam .nm{font-size:12.5px;padding:8px}.fam .nw{white-space:normal}
-.p3filters{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.p3filters label:first-child{grid-column:1/-1}
+
 .p3gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p3gal .product .info{padding:9px 10px}.p3gal .product strong{font-size:13.5px}
 .mats{gap:10px}.matimg{height:110px}.mat h3{font-size:15px;margin:10px 10px 2px}.mat p{font-size:12.5px;margin:0 10px 10px}.mat .familylink{margin:auto 10px 10px;font-size:12px}
 .customs{grid-template-columns:repeat(2,minmax(0,1fr))}.customs li{flex-direction:row;justify-content:flex-start;text-align:left;font-size:12.5px}.customs svg{width:30px;height:30px;padding:6px}
@@ -150,16 +150,12 @@ __FAMILIES__
 <!-- 3. Réalisations -->
 <section class="section" id="realisations" style="padding-top:6px">
 <h2>Découvrez nos réalisations de présentoirs de comptoir</h2>
-<p class="sub">Des présentoirs personnalisés conçus pour la <a href="https://www.kontfeel.fr/plv-pharmacie" rel="noopener" target="_blank">pharmacie</a>, la <a href="https://www.kontfeel.fr/solutions-metiers/beaute-cosmetique-luxe" rel="noopener" target="_blank">cosmétique</a>, l’<a href="https://www.kontfeel.fr/solutions-metiers/edition-culture-loisirs" rel="noopener" target="_blank">édition</a> ou la <a href="https://www.kontfeel.fr/solutions-metiers/services-chr-institutionnel" rel="noopener" target="_blank">restauration</a>. Filtrez par famille, matériau ou secteur pour trouver l’inspiration.</p>
-<div class="p3filters" role="group" aria-label="Filtrer les réalisations">
-<label>Famille de produits<select id="fFam"></select></label>
-<label>Matériau<select id="fMat"></select></label>
-<label>Secteur d’activité<select id="fSect"></select></label>
-<div class="fres"><span id="status" aria-live="polite"></span><button class="reset hide" id="reset" type="button">Réinitialiser</button></div>
-</div>
+<p class="sub">Des présentoirs personnalisés conçus pour la <a href="https://www.kontfeel.fr/plv-pharmacie" rel="noopener" target="_blank">pharmacie</a>, la <a href="https://www.kontfeel.fr/solutions-metiers/beaute-cosmetique-luxe" rel="noopener" target="_blank">cosmétique</a>, l’<a href="https://www.kontfeel.fr/solutions-metiers/edition-culture-loisirs" rel="noopener" target="_blank">édition</a> ou la <a href="https://www.kontfeel.fr/solutions-metiers/services-chr-institutionnel" rel="noopener" target="_blank">restauration</a>. Filtrez par type de PLV pour trouver l’inspiration.</p>
+<div class="filters sector-only" role="group" aria-label="Filtrer par type de PLV"><strong class="sector-title">Type de PLV</strong><div class="sector-options" id="plvOptions"></div><button type="button" class="reset" id="reset">Tout voir</button></div>
+<div id="status" class="sr-only" aria-live="polite"></div>
 <div class="gallery p3gal" id="gallery">
 __GALLERY__
-<div class="empty hide" id="empty">Aucune réalisation ne correspond à ces critères. <button class="linkbtn" type="button" id="emptyReset">Réinitialiser les filtres</button></div>
+<div class="empty hide" id="empty">Aucune réalisation ne correspond à ces critères. <button class="linkbtn" type="button" id="emptyReset">Tout voir</button></div>
 </div>
 <div class="center"><button class="btn secondary hide" id="more" type="button">Voir plus de réalisations</button></div>
 </section>
@@ -283,27 +279,33 @@ const missingImage='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg 
 function safeImage(img){img.onerror=null;img.src=missingImage}
 const cards=[...document.querySelectorAll('#gallery .product')];
 const categories=[...document.querySelectorAll('.fam .pick')].map(b=>b.dataset.cat);
-const uniq=k=>[...new Set(products.map(p=>p[k]).filter(known))].sort((a,b)=>a.localeCompare(b,'fr'));
 function opts(el,vals,first){el.innerHTML='<option value="">'+first+'</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
-opts($('fFam'),categories,'Toutes les familles');opts($('fMat'),uniq('mat'),'Tous les matériaux');opts($('fSect'),uniq('sect'),'Tous les secteurs');opts($('quoteType'),categories,'À définir');
+opts($('quoteType'),categories,'À définir');
+const TYPES=categories;
+const types=new Set();
+$('plvOptions').innerHTML=TYPES.map(v=>`<button type="button" class="sector-pill" data-type="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
+const pills=[...document.querySelectorAll('.sector-pill')];
+/* Pastille : ajoute ou retire le type ; photo de famille : n'affiche que ce type (second clic : tout voir). */
+function onlyType(v){const only=types.size===1&&types.has(v);types.clear();if(!only)types.add(v)}
 let limit=STEP,query='';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function render(){
-  const f=$('fFam').value,m=$('fMat').value,s=$('fSect').value,q=norm(query.trim());
+  const q=norm(query.trim());
   let n=0;
   cards.forEach(c=>{const p=products[+c.dataset.product];
-    const ok=(!f||p.typ===f)&&(!m||p.mat===m)&&(!s||p.sect===s)&&(!q||norm([p.name,p.typ,p.mat,p.sect].join(' ')).includes(q));
+    const ok=(!types.size||types.has(p.typ))&&(!q||norm([p.name,p.typ,p.mat,p.sect].join(' ')).includes(q));
     if(ok)n++;c.classList.toggle('hide',!(ok&&n<=limit))});
   $('status').innerHTML=`<strong>${n}</strong> réalisation${n>1?'s':''}`+(query?` pour « ${esc(query)} »`:'');
-  $('reset').classList.toggle('hide',!(f||m||s||query));
+  pills.forEach(b=>b.setAttribute('aria-pressed',String(types.has(b.dataset.type))));
+  $('reset').classList.toggle('all-active',!types.size&&!query);
   $('empty').classList.toggle('hide',n>0);
   $('more').classList.toggle('hide',n<=limit);
-  document.querySelectorAll('.fam').forEach(c=>c.classList.toggle('on',c.querySelector('.pick').dataset.cat===f));
+  document.querySelectorAll('.fam').forEach(c=>c.classList.toggle('on',types.has(c.querySelector('.pick').dataset.cat)));
 }
-['fFam','fMat','fSect'].forEach(id=>$(id).onchange=()=>{limit=STEP;render()});
-$('reset').onclick=$('emptyReset').onclick=()=>{$('fFam').value=$('fMat').value=$('fSect').value='';query='';$('topsearch').querySelector('input').value='';limit=STEP;render()};
+pills.forEach(b=>b.onclick=()=>{const v=b.dataset.type;types.has(v)?types.delete(v):types.add(v);limit=STEP;render()});
+$('reset').onclick=$('emptyReset').onclick=()=>{types.clear();query='';$('topsearch').querySelector('input').value='';limit=STEP;render()};
 $('more').onclick=()=>{limit+=STEP;render()};
-document.querySelectorAll('.fam .pick').forEach(b=>b.onclick=()=>{const c=b.dataset.cat;$('fFam').value=$('fFam').value===c?'':c;limit=STEP;render();$('realisations').scrollIntoView({behavior:'smooth'})});
+document.querySelectorAll('.fam .pick').forEach(b=>b.onclick=()=>{onlyType(b.dataset.cat);limit=STEP;render();$('realisations').scrollIntoView({behavior:'smooth'})});
 $('topsearch').onsubmit=e=>{e.preventDefault();const v=e.target.querySelector('input').value.trim();$('reset').click();query=v;e.target.querySelector('input').value=v;render();$('realisations').scrollIntoView({behavior:'smooth'})};
 /* Clic simple : fiche détaillée ; Cmd/Ctrl-clic ou clic molette : ouverture normale du lien. */
 $('gallery').addEventListener('click',e=>{const c=e.target.closest('[data-product]');if(!c||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openProduct(+c.dataset.product,c)});

@@ -33,6 +33,11 @@ def known(v):
     return bool(v) and v != "À confirmer"
 
 
+def still(cls, img_src, img_alt):
+    """Photo simple (matériaux, secteurs) : seuls les types de présentoir filtrent la galerie."""
+    return f'<div class="{cls}"><img alt="{esc(img_alt)}" loading="lazy" src="{img_src}" onerror="safeImage(this)"/></div>'
+
+
 def pick(field, value, img_src, img_alt):
     """Bouton-photo qui filtre la galerie (distinct des liens vers d'autres pages)."""
     return (f'<button class="pick" type="button" data-f="{field}" data-v="{esc(value)}" aria-pressed="false">'
@@ -69,16 +74,16 @@ metal_src = "data:image/jpeg;base64," + base64.b64encode((ROOT / "outils" / "p3-
 carton = by_name["Présentoir escalier en carton Naruto à deux étages"]
 plast = by_name["Porte-visuel en plexiglas Activ5"]
 MATS = [
-    ("Carton", pick("mat", "Carton", carton["img"], carton["alt"]),
+    ("Carton", still("matimg", carton["img"], carton["alt"]),
      "Léger et personnalisable, le présentoir de comptoir en carton est idéal pour les opérations promotionnelles.",
      ("https://www.kontfeel.fr/display-plv/presentoir-de-comptoir-carton", "Découvrir nos présentoirs de comptoir en carton", "Présentoirs en carton →")),
     ("Bois", f'<div class="matimg"><img alt="{BOIS["alt"]}" loading="lazy" src="{BOIS["src"]}"/></div>',
      "Un présentoir de comptoir en bois apporte un rendu chaleureux, pour une présentation durable.",
      (BOIS["url"], BOIS["aria"], "Voir une réalisation en bois →")),
-    ("Métal", pick("mat", "Métal", metal_src, "Présentoir inox à deux niveaux pour professionnels"),
+    ("Métal", still("matimg", metal_src, "Présentoir inox à deux niveaux pour professionnels"),
      "Robuste et adapté aux installations de longue durée.",
      ("https://www.kontfeel.fr/realisations-plv/presentoir-inox-pour-les-professionnels", "Voir la réalisation : présentoir inox pour professionnels", "Voir une réalisation en métal →")),
-    ("Plastique", pick("mat", "Plastique", plast["img"], plast["alt"]),
+    ("Plastique", still("matimg", plast["img"], plast["alt"]),
      "Polyvalent, avec de nombreuses possibilités de formes, de transparence et de finitions.",
      ("https://www.kontfeel.fr/realisations-plv/rappel-de-marque-plastique", "Voir la réalisation : rappel de marque en plexiglas pour opticien", "Voir une réalisation en plastique →")),
 ]
@@ -114,11 +119,9 @@ sect_values = {p["sect"] for p in products if known(p["sect"])}
 sect_html = []
 for title, value, text, url, anchor, img, alt in SECTORS:
     assert value is None or value in sect_values, value
-    visual = pick("sect", value, img, alt) if value else f'<div class="simg"><img alt="{esc(alt)}" loading="lazy" src="{img}"/></div>'
+    visual = still("simg", img, alt)
     sect_html.append(f'<article class="sect">{visual}<div><h4><a href="{url}" rel="noopener" target="_blank">{title}</a></h4>'
                      f'<p>{esc(text)}</p><a class="familylink" href="{url}" rel="noopener" target="_blank">{anchor} →</a></div></article>')
-others = sorted(sect_values - {s[1] for s in SECTORS}, key=lambda s: s.lower())
-others_html = "".join(f'<button class="pill" type="button" data-f="sect" data-v="{esc(v)}" aria-pressed="false">{esc(v)}</button>' for v in others)
 
 
 # ---------- Galerie : les 30 réalisations dans le HTML ----------
@@ -138,7 +141,7 @@ rep = {
     "__MODE_TYPES__": mini([cat_images[2], cat_images[6], cat_images[3]]),
     "__MODE_SECTS__": mini([SECTORS[0][5], SECTORS[1][5], SECTORS[5][5]]),
     "__FAMILIES__": "\n".join(fam_html), "__MATERIALS__": "\n".join(mat_html),
-    "__SECTORS__": "\n".join(sect_html), "__OTHER_SECTORS__": others_html,
+    "__SECTORS__": "\n".join(sect_html),
     "__GALLERY__": "".join(card(p, i) for i, p in enumerate(products)),
     "/*__PRODUCTS__*/[]": dump([{k: v for k, v in p.items() if k != "img"} for p in products]),
 }
@@ -148,4 +151,4 @@ for k, v in rep.items():
     out = out.replace(k, v)
 assert "__" not in re.sub(r"data:[^\"')]+", "", out), "jeton non remplacé"
 (ROOT / "p4.html").write_text(out, encoding="utf-8")
-print(f"p4.html : {len(out.encode()) / 1e6:.1f} Mo, {len(fams)} familles, {len(SECTORS)} secteurs + {len(others)} autres, {len(products)} réalisations")
+print(f"p4.html : {len(out.encode()) / 1e6:.1f} Mo, {len(fams)} familles, {len(SECTORS)} secteurs, {len(products)} réalisations")

@@ -86,22 +86,12 @@ __BASECSS__
 .sect h4{font-size:15.5px;margin:0 0 4px}
 .sect p{font-size:13px;color:var(--muted);margin:0 0 8px;line-height:1.45}
 .sect .familylink{margin-top:auto;font-size:12.5px;white-space:normal}
-.others{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;font-size:13px;color:var(--muted)}
-.pill{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:5px 12px;font-size:13px}
-.pill:hover{border-color:var(--pink)}
-.pill[aria-pressed=true]{border-color:var(--pink);background:var(--pale);color:var(--pink);font-weight:650}
 /* Sélection et galerie */
-.p4filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px 14px;align-items:end;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;position:sticky;top:8px;z-index:20;transition:box-shadow .2s}
-.p4filters.stuck{box-shadow:0 6px 18px #19192d1f}
-.p4filters label{font-size:12px;font-weight:650}
-.p4filters select{display:block;width:100%;height:40px;margin-top:4px;border:1px solid #dadbe4;background:#fff;border-radius:8px;padding:0 10px;color:var(--ink)}
-.p4filters select.set{border-color:var(--pink);background:var(--pale);color:var(--pink);font-weight:650}
-.fres{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-height:40px;font-size:13px;color:var(--muted);white-space:nowrap}.fres strong{color:var(--ink)}
-.selinfo{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:13.5px;color:var(--muted)}
-.selinfo strong{color:var(--ink)}
-.chipx{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pink);background:#fff;color:var(--pink);border-radius:20px;padding:3px 6px 3px 11px;font-size:12.5px;font-weight:650}
-.chipx span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--pale);font-size:13px;line-height:1}
-.chipx:hover span{background:var(--pink);color:#fff}
+/* Filtre par type de PLV (barre à pastilles, reprise de la première version) */
+#realisations .filters.sector-only{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:9px 12px;margin:0 0 14px;max-height:none;overflow:visible;border:1px solid var(--line);border-radius:10px;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 4px 12px #19192d12}
+#realisations .sector-only .reset{padding:5px 12px;font-size:12px;white-space:nowrap;border:1px solid var(--pink);border-radius:7px;background:#fff;color:var(--pink);font-weight:650;margin-left:auto}
+#realisations .sector-only .reset.all-active{background:var(--pale)}
+#realisations .sector-pill:hover{border-color:var(--pink)}
 .p4gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .p4gal .product{min-width:0}
 .p4gal .product img{aspect-ratio:4/3;height:auto;background:var(--bg)}
@@ -122,7 +112,7 @@ __BASECSS__
 .ctaphone{color:#fff;font-weight:650;font-size:14px}.ctaphone:hover{text-decoration:underline}
 .ctarating{font-size:13px;white-space:nowrap}.ctarating .stars{color:#ffd65a;letter-spacing:1px;margin-right:4px}
 @media(max-width:1100px){.custom{grid-template-columns:1fr}.custom h2{max-width:none}.sects{grid-template-columns:repeat(2,minmax(0,1fr))}.p4gal{gap:12px}}
-@media(max-width:900px){.p4filters{grid-template-columns:repeat(3,minmax(0,1fr))}.fres{grid-column:1/-1;min-height:0}.modes{grid-template-columns:1fr;gap:10px}.mode{padding:12px 14px}.fams{grid-template-columns:repeat(3,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.customs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
+@media(max-width:900px){.modes{grid-template-columns:1fr;gap:10px}.mode{padding:12px 14px}.fams{grid-template-columns:repeat(3,minmax(0,1fr))}.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.customs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
 @media(max-width:800px){.p4hero{grid-template-columns:1fr;gap:18px}}
 @media(max-width:650px){.section{padding:26px 0}.p4hero{padding:20px}.reassure{gap:4px 14px;font-size:12.5px}
 .mvis img,.mvis i{width:38px;height:38px}.mtxt strong{font-size:15px}
@@ -130,10 +120,11 @@ __BASECSS__
 .fams{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fam .pick{height:92px}.hint{display:none}.fam h4{font-size:13px;margin:8px 10px 0}.nw{white-space:normal}.fam p{font-size:12px;margin:4px 10px 8px}.fam .familylink{margin:auto 10px 10px;font-size:12px}
 .mats{gap:10px}.mat .pick,.matimg{height:100px}.mat h4{font-size:15px;margin:10px 10px 2px}.mat p{font-size:12.5px;margin:0 10px 10px}.mat .familylink{margin:auto 10px 10px;font-size:12px}
 .sects{grid-template-columns:1fr}.sect .pick,.sect .simg{width:32%}
-.p4filters{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:6px;top:0;border-radius:0 0 12px 12px}.p4filters label{font-size:0}.p4filters select{height:36px;margin-top:0;font-size:12.5px;padding:0 6px}.fres{grid-column:1/-1;min-height:0}
+
 .p4gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p4gal .product .info{padding:9px 10px}.p4gal .product strong{font-size:13.5px}
 .custom{padding:14px}.customs{grid-template-columns:repeat(2,minmax(0,1fr))}.customs li{flex-direction:row;text-align:left;font-size:12.5px}.customs svg{width:30px;height:30px;padding:6px}
 .p4cta{padding:24px 20px}.ctaside{align-items:flex-start;text-align:left;margin-top:16px}.ctarating{white-space:normal}}
+@media(max-width:650px){#realisations .filters.sector-only{padding:8px;gap:5px;max-height:35vh;overflow:auto}#realisations .sector-options{flex-basis:100%;order:3}#realisations .sector-pill{font-size:11px;padding:4px 7px}#realisations .sector-title{flex:1}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.kontfeel.fr/"}, {"@type": "ListItem", "position": 2, "name": "Présentoir comptoir", "item": "https://www.kontfeel.fr/display-plv/presentoir-comptoir"}]}</script>
 <!-- PRODUCTION : retirer noindex uniquement sur la page officielle ; canonical auto-référent ; images en fichiers WebP/AVIF nommés et dimensionnés.
@@ -181,7 +172,7 @@ __BASECSS__
 <!-- Découverte interactive -->
 <section class="section" id="trouver">
 <h2>Trouvez le présentoir adapté à votre projet</h2>
-<p class="sub">Choisissez une entrée, puis sélectionnez une famille, un matériau ou un secteur : les réalisations s’adaptent à votre sélection.</p>
+<p class="sub">Choisissez une entrée pour découvrir nos familles de présentoirs, nos matériaux et nos secteurs d’activité.</p>
 <div class="modes" role="group" aria-label="Modes de découverte">
 <button class="mode" type="button" id="mode-types" aria-expanded="false" aria-controls="panel-types"><span class="mvis" aria-hidden="true">__MODE_TYPES__</span><span class="mtxt"><strong>Par type de présentoir</strong><small>10 familles de PLV de comptoir</small></span><span class="chev" aria-hidden="true">⌄</span></button>
 <button class="mode" type="button" id="mode-mats" aria-expanded="false" aria-controls="panel-mats"><span class="mvis" aria-hidden="true"><i class="cardboard"></i><i class="wood"></i><i class="metal"></i><i class="plastic"></i></span><span class="mtxt"><strong>Par matériau</strong><small>Carton, bois, métal, plastique</small></span><span class="chev" aria-hidden="true">⌄</span></button>
@@ -208,7 +199,6 @@ __MATERIALS__
 <div class="sects">
 __SECTORS__
 </div>
-<div class="others" role="group" aria-label="Autres secteurs"><span>Autres secteurs représentés dans nos réalisations :</span>__OTHER_SECTORS__</div>
 </div></div></div>
 
 </section>
@@ -216,15 +206,11 @@ __SECTORS__
 <!-- Galerie unique -->
 <section class="section" id="realisations" style="padding-top:0">
 <h2>Nos réalisations de présentoirs de comptoir</h2>
-<div class="p4filters" role="group" aria-label="Filtrer les réalisations">
-<label>Type de présentoir<select id="fTyp" data-k="typ"></select></label>
-<label>Matériau<select id="fMat" data-k="mat"></select></label>
-<label>Secteur d’activité<select id="fSect" data-k="sect"></select></label>
-<div class="fres"><span id="status" aria-live="polite"></span><span id="chips"></span><button class="linkbtn hide" id="clearAll" type="button">Tout effacer</button></div>
-</div>
+<div class="filters sector-only" role="group" aria-label="Filtrer par type de PLV"><strong class="sector-title">Type de PLV</strong><div class="sector-options" id="plvOptions"></div><button type="button" class="reset" id="reset">Tout voir</button></div>
+<div id="status" class="sr-only" aria-live="polite"></div>
 <div class="gallery p4gal" id="gallery">
 __GALLERY__
-<div class="empty hide" id="empty">Aucune réalisation ne correspond à cette sélection. <button class="linkbtn" type="button" id="emptyReset">Tout effacer</button> ou <button class="linkbtn quote" type="button">parlez-nous de votre projet</button>.</div>
+<div class="empty hide" id="empty">Aucune réalisation ne correspond à cette sélection. <button class="linkbtn" type="button" id="emptyReset">Tout voir</button> ou <button class="linkbtn quote" type="button">parlez-nous de votre projet</button>.</div>
 </div>
 <div class="center"><button class="btn secondary hide" id="more" type="button">Voir toutes les réalisations</button></div>
 </section>
@@ -301,15 +287,22 @@ __GALLERY__
 <script>
 /* Métadonnées des réalisations (cartes et images déjà dans le HTML). */
 const products=/*__PRODUCTS__*/[];
-const STEP=8, LABEL={typ:'Type',mat:'Matériau',sect:'Secteur'};
+const STEP=8;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const known=v=>!!v&&v!=='À confirmer';
 const missingImage='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 225"><rect width="300" height="225" fill="#f6f6f9"/><text x="150" y="117" fill="#77798b" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Photo indisponible</text></svg>');
 function safeImage(img){img.onerror=null;img.src=missingImage}
 const cards=[...document.querySelectorAll('#gallery .product')];
-const filterBtns=[...document.querySelectorAll('[data-f]')];
-const sel={typ:'',mat:'',sect:''};let query='',showAll=false;
+const filterBtns=[...document.querySelectorAll('.pick[data-f=typ]')];
+let query='',showAll=false;
+const TYPES=[...new Set(filterBtns.map(b=>b.dataset.v))];
+const types=new Set();
+$('plvOptions').innerHTML=TYPES.map(v=>`<button type="button" class="sector-pill" data-type="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join('');
+const pills=[...document.querySelectorAll('.sector-pill')];
+/* Pastille : ajoute ou retire le type ; photo de famille : n'affiche que ce type (second clic : tout voir). */
+function onlyType(v){const only=types.size===1&&types.has(v);types.clear();if(!only)types.add(v)}
+
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
 /* Panneaux : un seul ouvert à la fois ; le contenu reste dans le HTML. */
@@ -328,27 +321,19 @@ filterBtns.forEach(b=>{const n=products.filter(p=>p[b.dataset.f]===b.dataset.v).
 function render(){
   const q=norm(query.trim());let n=0;
   cards.forEach(c=>{const p=products[+c.dataset.product];
-    const ok=Object.keys(sel).every(k=>!sel[k]||p[k]===sel[k])&&(!q||norm([p.name,p.typ,p.mat,p.sect].join(' ')).includes(q));
+    const ok=(!types.size||types.has(p.typ))&&(!q||norm([p.name,p.typ,p.mat,p.sect].join(' ')).includes(q));
     if(ok)n++;c.classList.toggle('hide',!(ok&&(showAll||n<=STEP)))});
-  const active=Object.keys(sel).filter(k=>sel[k]);
-  $('status').innerHTML=`<strong>${n}</strong> réalisation${n>1?'s':''}`;
-  selects.forEach(x=>{x.value=sel[x.dataset.k];x.classList.toggle('set',!!sel[x.dataset.k])});
-  $('chips').innerHTML=query?`<button type="button" class="chipx" data-rm="q" aria-label="Retirer la recherche ${esc(query)}">« ${esc(query)} »<span aria-hidden="true">×</span></button>`:'';
-  $('clearAll').classList.toggle('hide',!(active.length||query));
+  $('status').textContent=`${n} réalisation${n>1?'s':''}`+(query?` pour « ${query} »`:'');
+  pills.forEach(b=>b.setAttribute('aria-pressed',String(types.has(b.dataset.type))));
+  $('reset').classList.toggle('all-active',!types.size&&!query);
   $('empty').classList.toggle('hide',n>0);
   $('more').classList.toggle('hide',showAll||n<=STEP);$('more').textContent=`Voir toutes les réalisations (${n})`;
-  filterBtns.forEach(b=>b.setAttribute('aria-pressed',String(sel[b.dataset.f]===b.dataset.v)));
+  filterBtns.forEach(b=>b.setAttribute('aria-pressed',String(types.has(b.dataset.v))));
 }
-const selects=[$('fTyp'),$('fMat'),$('fSect')],bar=document.querySelector('.p4filters');
-const small=matchMedia('(max-width:650px)').matches;
-opts($('fTyp'),[...new Set([...document.querySelectorAll('[data-f=typ]')].map(b=>b.dataset.v))],small?'Type':'Tous les types');
-opts($('fMat'),[...new Set(products.map(p=>p.mat).filter(known))].sort((a,b)=>a.localeCompare(b,'fr')),small?'Matériau':'Tous les matériaux');
-opts($('fSect'),[...new Set(products.map(p=>p.sect).filter(known))].sort((a,b)=>a.localeCompare(b,'fr')),small?'Secteur':'Tous les secteurs');
-selects.forEach(x=>x.onchange=()=>{sel[x.dataset.k]=x.value;showAll=false;render();if(bar.classList.contains('stuck'))$('realisations').scrollIntoView({behavior:'smooth'})});
-function clearAll(){Object.keys(sel).forEach(k=>sel[k]='');query='';$('topsearch').querySelector('input').value='';showAll=false;render()}
-filterBtns.forEach(b=>b.onclick=()=>{const k=b.dataset.f;sel[k]=sel[k]===b.dataset.v?'':b.dataset.v;showAll=false;render()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;b.dataset.rm==='q'?(query='',$('topsearch').querySelector('input').value=''):sel[b.dataset.rm]='';render();$('status').focus?.()});
-$('clearAll').onclick=$('emptyReset').onclick=clearAll;
+function clearAll(){types.clear();query='';$('topsearch').querySelector('input').value='';showAll=false;render()}
+pills.forEach(b=>b.onclick=()=>{const v=b.dataset.type;types.has(v)?types.delete(v):types.add(v);showAll=false;render()});
+filterBtns.forEach(b=>b.onclick=()=>{onlyType(b.dataset.v);showAll=false;render()});
+$('reset').onclick=$('emptyReset').onclick=clearAll;
 $('more').onclick=()=>{showAll=true;render()};
 $('topsearch').onsubmit=e=>{e.preventDefault();query=e.target.querySelector('input').value.trim();showAll=false;render();$('realisations').scrollIntoView({behavior:'smooth'})};
 
@@ -359,14 +344,12 @@ function openProduct(i,c){const p=products[i];selected=p;const im=$('modalImg'),
   $('modalMeta').textContent=[known(p.mat)?'Matière : '+p.mat:'',known(p.sect)?'Secteur : '+p.sect:''].filter(Boolean).join(' · ');
   const a=$('modalSource');a.hidden=!p.source;a.href=p.source||'#';a.textContent=(p.kind==='Réalisation'?'Voir la réalisation sur Kontfeel':'Voir la gamme sur Kontfeel')+' ↗';pd.showModal()}
 function opts(el,vals,first){el.innerHTML='<option value="">'+first+'</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}
-opts($('quoteType'),[...document.querySelectorAll('[data-f=typ]')].map(b=>b.dataset.v),'À définir');
+opts($('quoteType'),TYPES,'À définir');
 function openQuote(p){if(pd.open)pd.close();$('quoteForm').reset();$('confirmation').classList.add('hide');if(p){$('quoteType').value=p.typ;$('project').value='Projet similaire à : '+p.name}qd.showModal()}
 document.querySelectorAll('.quote').forEach(b=>b.onclick=()=>openQuote());
 $('modalQuote').onclick=()=>openQuote(selected);
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})});
 $('quoteForm').onsubmit=e=>{e.preventDefault();$('confirmation').classList.remove('hide')};
-/* Ombre de la barre lorsqu'elle est collée en haut de l'écran */
-addEventListener('scroll',()=>{const t=parseFloat(getComputedStyle(bar).top)||0;bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=t+0.5&&scrollY>0)},{passive:true});
 render();
 </script>
 </body>
