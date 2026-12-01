@@ -51,5 +51,21 @@ window.KONTFEEL_FAMILLES = [
         statut: 'En attente de validation'
       }
     ]
+  },
+  {
+    id: 'touches-a-sentir',
+    titre: 'Touches à sentir & mouillettes de parfum',
+    intro: 'Proposition de page pour les touches à sentir, mouillettes personnalisées et présentoirs assortis.',
+    maquettes: [
+      {
+        id: 'touches-a-sentir',
+        titre: 'Touches à sentir et mouillettes de parfum',
+        description: 'Formes personnalisées, distributeur de touches et présentoirs de parfum avec distributeur intégré (trois formats), et une FAQ.',
+        fichier: 'touches-a-sentir.html',
+        apercu: 'assets/apercus/touches-a-sentir.jpg',
+        maj: '2026-12-01',
+        statut: 'En attente de validation'
+      }
+    ]
   }
 ];
